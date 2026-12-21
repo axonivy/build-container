@@ -15,7 +15,7 @@ pipeline {
         script {
           sh 'git clone https://github.com/DeepLcom/deepl-mock.git DeepLcom/deepl-mock'
           deepLMockImage = docker.build('deepl-mock:latest', './DeepLcom/deepl-mock')
-          if (env.BRANCH_NAME == 'master') {
+          if (env.BRANCH_NAME == 'main') {
             docker.withRegistry('https://docker-registry.ivyteam.io', 'docker-registry.ivyteam.io') {
               deepLMockImage.push()
             }

@@ -4,7 +4,7 @@ def image(def directory) {
   echo "Building container tag $tag in directory $directory"
   dir (directory) {    
     def image = docker.build(name)
-    if (env.BRANCH_NAME == 'master') {
+    if (env.BRANCH_NAME == 'main') {
       docker.withRegistry('', 'docker.io') {
         image.push()
       }
