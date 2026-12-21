@@ -19,7 +19,7 @@ pipeline {
           def name = "edirectory:9.2.0"
           def image = docker.image(name)
           docker.withRegistry('https://docker-registry.ivyteam.io', 'docker-registry.ivyteam.io') {
-            if (env.BRANCH_NAME == 'master') {
+            if (env.BRANCH_NAME == 'main') {
               image.push()
             }
             sh "docker image rm ${name}"
